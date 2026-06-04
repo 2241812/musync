@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Music Sync",
+  "version": "1.0.0",
+  "description": "P2P music sync - play YouTube tracks in perfect sync with a friend.",
+  "action": {
+    "default_title": "Music Sync",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://*.youtube.com/*",
+    "https://www.youtube-nocookie.com/*",
+    "https://0.peerjs.com/*",
+    "https://peerjs.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/embed/*", "https://www.youtube.com/watch*"],
+      "js": ["player-content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src https://www.youtube.com https://*.youtube.com; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com https://peerjs.com https://www.youtube.com https://*.youtube.com;"
+  }
+}
